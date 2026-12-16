@@ -1,1 +1,14 @@
+# IDE
 .idea
+
+# instrukcja i sprawozdanie
+*.docx
+*.pdf
+
+# inspiracje i projekt PureRef
+*.pur
+/web*.png
+/palette*.png
+
+# oryginały grafik (strona używa kopii .jpg)
+/assets/kebab_*.png

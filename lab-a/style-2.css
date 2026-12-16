@@ -1,3 +1,380 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Mulish:wght@400;600;700&display=swap");
+
+:root {
+  --black: #000501;
+  --teal: #73ab84;
+  --celadon: #99d19c;
+  --aqua: #79c7c5;
+  --frost: #ade1e5;
+  --text: #cfe3e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #ecfbe6;
+  position: relative;
+  margin: 0;
+  background-color: var(--black);
+  color: var(--text);
+  font-family: Mulish, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--celadon);
+  outline-offset: 6px;
+}
+
+h1,
+h2,
+.brand {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+
+.brand {
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.site-header {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 64px;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-nav a:hover {
+  color: var(--celadon);
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: 900px;
+  padding: 160px 64px 110px;
+  background:
+    linear-gradient(to bottom, rgba(0, 5, 1, 0.55) 0%, rgba(0, 5, 1, 0) 35%, rgba(0, 5, 1, 0.75) 72%, #000501 100%),
+    url("assets/rollo.jpg") center / cover no-repeat;
+}
+
+.hero-text {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero-text p {
+  max-width: 56ch;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+}
+
+h1 {
+  max-width: 11em;
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: clamp(46px, 6.6vw, 96px);
+  line-height: 1.05;
+}
+
+.h1-main {
+  color: var(--celadon);
+}
+
+h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.15;
+}
+
+h3 {
+  margin: 0 0 8px;
+  color: var(--aqua);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+main {
+  counter-reset: chapter;
+}
+
+.chapter {
+  display: grid;
+  grid-template-areas:
+    "title photo"
+    "text photo";
+  grid-template-columns: 1fr 400px;
+  grid-template-rows: auto 1fr;
+  column-gap: 130px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 110px 0;
+  counter-increment: chapter;
+}
+
+.chapter:nth-of-type(even) {
+  grid-template-areas:
+    "photo title"
+    "photo text";
+  grid-template-columns: 400px 1fr;
+}
+
+.chapter h2 {
+  position: relative;
+  grid-area: title;
+  padding-top: 64px;
+}
+
+.chapter h2::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -44px;
+  color: #17372f;
+  content: counter(chapter, decimal-leading-zero);
+  font-family: Mulish, Verdana, sans-serif;
+  font-size: 130px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chapter img {
+  grid-area: photo;
+  align-self: center;
+  width: 100%;
+  height: 560px;
+  border-radius: 200px 200px 12px 12px;
+  box-shadow: 0 0 90px rgba(115, 171, 132, 0.35);
+  object-fit: cover;
+}
+
+.chapter-text {
+  grid-area: text;
+  padding-top: 20px;
+}
+
+.chapter-text p {
+  margin: 0 0 28px;
+}
+
+.chapter-text section:last-child p {
+  margin-bottom: 0;
+}
+
+.extras {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  max-width: 1228px;
+  margin: 60px auto;
+  padding: 64px;
+  border-radius: 32px;
+  background: linear-gradient(120deg, #0c2a22, #1d4f4d);
+  box-shadow: 0 24px 80px rgba(121, 199, 197, 0.18);
+}
+
+.extras-text {
+  flex: 1 1 50%;
+}
+
+.extras-text p {
+  margin: 20px 0 0;
+}
+
+.extras-list {
+  display: flex;
+  flex: 1 1 50%;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extras-list li {
+  padding: 10px 22px;
+  border-radius: 99px;
+  background-color: var(--celadon);
+  color: var(--black);
+  font-weight: 700;
+}
+
+.extras-list li:nth-child(3n + 2) {
+  background-color: var(--aqua);
+}
+
+.extras-list li:nth-child(3n) {
+  background-color: var(--frost);
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  margin-top: 60px;
+  padding: 190px 24px 56px;
+  background:
+    linear-gradient(to bottom, #000501 0%, rgba(0, 5, 1, 0.7) 60%, rgba(0, 5, 1, 0.85) 100%),
+    url("assets/lokal.jpg") center 60% / cover no-repeat;
+  text-align: center;
+}
+
+.site-footer .brand {
+  font-size: 56px;
+}
+
+.site-footer dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 64px;
+  margin: 0;
+}
+
+.site-footer dt {
+  color: var(--celadon);
+  font-weight: 700;
+}
+
+.site-footer dd {
+  margin: 0;
+  color: #fff;
+}
+
+.site-footer small {
+  font-size: 14px;
+}
+
+@media (max-width: 1240px) {
+  .chapter {
+    margin: 0 64px;
+    column-gap: 72px;
+    grid-template-columns: 1fr 36%;
+  }
+
+  .chapter:nth-of-type(even) {
+    grid-template-columns: 36% 1fr;
+  }
+
+  .chapter h2::before {
+    left: -24px;
+  }
+
+  .extras {
+    margin: 60px 32px;
+    padding: 48px 32px;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 16px;
+  }
+
+  .site-nav ul {
+    gap: 20px;
+  }
+
+  .site-nav a {
+    font-size: 15px;
+  }
+
+  .hero {
+    min-height: 680px;
+    padding: 140px 20px 48px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .chapter,
+  .chapter:nth-of-type(even) {
+    grid-template-areas:
+      "photo"
+      "title"
+      "text";
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    margin: 0 20px;
+    padding: 48px 0;
+  }
+
+  .chapter img {
+    height: 380px;
+  }
+
+  .chapter h2 {
+    padding-top: 84px;
+  }
+
+  .chapter h2::before {
+    top: 20px;
+    left: -6px;
+    font-size: 100px;
+  }
+
+  .extras {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+    margin: 32px 12px;
+    padding: 36px 20px;
+    border-radius: 24px;
+  }
+
+  .extras-list {
+    gap: 10px;
+  }
+
+  .extras-list li {
+    padding: 8px 16px;
+  }
+
+  .site-footer {
+    padding-top: 120px;
+  }
+
+  .site-footer dl {
+    flex-direction: column;
+  }
 }
